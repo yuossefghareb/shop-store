@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Home Page</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <img src="images/freepik__plain-blank-store-logo-blue-bold-sansserif-wordmar__98430.png" alt="ShopLogo">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="cart.html" class="btn-cart"><img src="shopping_cart.png" alt="cart"> Cart</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-left">
+                <span class="badge">New Arrivals</span>
+                <h1>Elevate Your </h1>
+                <h1 style="color: #007bff;">Lifestyle Today</h1>
+                <p>Discover our curated collection of premium electronics, fashion, and accessories designed for modern
+                    living.</p>
+                <div class="cta-buttons">
+                    <button class="btn-primary">Shop Collection</button>
+                    <button class="btn-secondary">View Lookbook</button>
+                </div>
+            </div>
+            <div class="hero-right">
+                <img src="images/portrait-man-going-out-shopping-various-consumer-goods.jpg" alt="Lifestyle">
+            </div>
+        </section>
+
+
+        <section class="categories">
+            <div class="section-header">
+                <h2>Shop by Category</h2>
+                <a href="products.html" class="view-all">View All Categories &rarr;</a>
+            </div>
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="images/cat_electronics.png" alt="Electronics">
+                    <div class="overlay">
+
+                        <h3>Electronics</h3>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="images/still-life-with-classic-shirts-hanger.jpg" alt="Clothes">
+                    <div class="overlay">
+
+                        <h3>Clothes</h3>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="images/white-high-top-sneakers-unisex-footwear-fashion.jpg" alt="Shoes">
+                    <div class="overlay">
+
+                        <h3>Shoes</h3>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="images/cat_accessories.png" alt="Accessories">
+                    <div class="overlay">
+
+                        <h3>Accessories</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-products">
+            <div class="section-header centered">
+                <h2>Featured Products</h2>
+                <p>Handpicked selections just for you.</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <span class="wishlist-icon">♥</span>
+                        <img src="images/blue-headphones-isolated-white-background.jpg" alt="Sonic Wireless">
+                        <!-- Placeholder -->
+                    </div>
+                    <div class="product-details">
+                        <h3>Sonic Wireless</h3>
+                        <p>High-fidelity sound</p>
+                        <div class="price-action">
+                            <span class="price">$99.00</span>
+                            <button class="btn-add">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <span class="wishlist-icon">♥</span>
+                        <img src="images/sport-running-shoes.jpg" alt="Runner Pro"> <!-- Placeholder -->
+                    </div>
+                    <div class="product-details">
+                        <h3>Runner Pro</h3>
+                        <p>Lightweight comfort</p>
+                        <div class="price-action">
+                            <span class="price">$75.00</span>
+                            <button class="btn-add">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <span class="wishlist-icon">♥</span>
+                        <img src="images/cat_accessories.png" alt="Smart Watch V2"> <!-- Placeholder -->
+                    </div>
+                    <div class="product-details">
+                        <h3>Smart Watch V2</h3>
+                        <p>Fitness tracker</p>
+                        <div class="price-action">
+                            <span class="price">$150.00</span>
+                            <button class="btn-add">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <span class="wishlist-icon">♥</span>
+                        <img src="images/cat_electronics.png" alt="Denim Classic"> <!-- Placeholder -->
+                    </div>
+                    <div class="product-details">
+                        <h3>Denim Classic</h3>
+                        <p>Vintage style</p>
+                        <div class="price-action">
+                            <span class="price">$45.00</span>
+                            <button class="btn-add">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="load-more-container">
+                <button class="btn-load-more">Load More Products</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <a href="#" class="footer-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span>ShopLogo</span>
+                </a>
+                <p>Your one-stop destination for quality products and exceptional service. We bring the store to your
+                    door.</p>
+                <!--  -->
+
+            </div>
+            <div class="footer-col">
+                <h4>SHOP</h4>
+                <ul>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Best Sellers</a></li>
+                    <li><a href="#">Discounted</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>SUPPORT</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Order Status</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col newsletter-col">
+                <h4>STAY UPDATED</h4>
+                <p>Subscribe for the latest styles and exclusive offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email address" required>
+                    <button type="submit" aria-label="Subscribe" class="btn-primary">
+                        <span aria-hidden="true" style="font-size: 20px;">&rarr;</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ShopLogo E-Commerce. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
