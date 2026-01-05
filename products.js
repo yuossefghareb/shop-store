@@ -1,178 +1,169 @@
-
 const API_BASE = 'https://dummyjson.com/products';
-const productsGrid = document.getElementById('product-grid');
-const categoryFilters = document.getElementById('category-filters');
-const loadMoreBtn = document.getElementById('load-more');
 
-let currentCategory = 'all';
-const limit = 50; 
+// DOM Elements
+const aiPicksGrid = document.getElementById('ai-picks-grid');
+const trendingGrid = document.getElementById('trending-grid');
+const productGrid = document.getElementById('product-grid');
+const cartCountElement = document.getElementById('cart-count');
+const categoryFilters = document.getElementById('category-filters');
+
 const categories = [
-    'smartphones',
-    'laptops',
-    'fragrances',
-    'skincare',
-    'groceries',
-    'home-decoration',
-    'furniture',
-    'tops'
+    'smartphones', 'laptops', 'fragrances', 'skincare',
+    'groceries', 'home-decoration'
 ];
+let currentCategory = 'all';
+
 // Initialize
-function init() {
-    renderCategoryButtons();
-    fetchProducts();   
+async function init() {
+    updateCartCount();
+
+    if (aiPicksGrid || trendingGrid) {
+        await initHome();
+    }
+
+    if (productGrid) {
+        await initProductsPage();
+    }
 }
 
+async function fetchAllProducts() {
+    try {
+        const response = await fetch(`${API_BASE}?limit=100`);
+        const data = await response.json();
+        return data.products;
+    } catch (error) {
+        console.error('API Error:', error);
+        return [];
+    }
+}
+
+// --- Home Page Logic ---
+async function initHome() {
+    const products = await fetchAllProducts();
+    if (products.length > 0) {
+        const shuffled = [...products].sort(() => 0.5 - Math.random());
+        renderSmartGrid(shuffled.slice(0, 4), aiPicksGrid);
+
+        const trending = products.filter(p => p.rating >= 4.6).slice(0, 8);
+        renderSmartGrid(trending, trendingGrid);
+    }
+}
+
+// --- Products Page Logic ---
+async function initProductsPage() {
+    renderCategoryButtons();
+    await fetchAndRenderProducts();
+}
 
 function renderCategoryButtons() {
-   
-    categories.forEach(function (cat) {
+    if (!categoryFilters) return;
+
+    categoryFilters.className = 'categories-scroll'; // Ensure using new CSS class
+    categoryFilters.innerHTML = '';
+
+    // All Button
+    const allBtn = document.createElement('button');
+    allBtn.className = `category-pill ${currentCategory === 'all' ? 'active' : ''}`;
+    allBtn.textContent = 'All Items';
+    allBtn.onclick = () => handleFilterClick('all');
+    categoryFilters.appendChild(allBtn);
+
+    categories.forEach(cat => {
         const btn = document.createElement('button');
-        btn.className = 'filter-btn';
-        btn.dataset.category = cat;
-        btn.textContent = formatCategoryName(cat);
-
-        btn.addEventListener('click', function () {
-            handleFilterClick(cat, btn);
-        });
-
+        btn.className = `category-pill ${currentCategory === cat ? 'active' : ''}`;
+        btn.textContent = cat.replace('-', ' ');
+        btn.style.textTransform = 'capitalize';
+        btn.onclick = () => handleFilterClick(cat);
         categoryFilters.appendChild(btn);
     });
-
-    
-    const allBtn = document.querySelector('.filter-btn[data-category="all"]');
-    if (allBtn) {
-        allBtn.addEventListener('click', function () {
-            handleFilterClick('all', allBtn);
-        });
-    }
 }
 
+async function handleFilterClick(category) {
+    currentCategory = category;
+    renderCategoryButtons(); // Re-render to update active state
+    await fetchAndRenderProducts();
+}
 
-function fetchProducts() {
-    productsGrid.innerHTML = ''; 
+async function fetchAndRenderProducts() {
+    productGrid.innerHTML = '<div class="loading">Loading...</div>';
 
-    let url = API_BASE + '?limit=' + limit;
-
-    
+    let url = `${API_BASE}?limit=100`;
     if (currentCategory !== 'all') {
-        url = API_BASE + '/category/' + currentCategory + '?limit=' + limit;
+        url = `${API_BASE}/category/${currentCategory}`;
     }
 
-    fetch(url)
-        .then(function (response) {
-            return response.json();
-        })
-        .then(function (data) {
-            const products = data.products;
-
-            if (products.length === 0) {
-                productsGrid.innerHTML = '<div class="no-results">No products found.</div>';
-                return;
-            }
-
-            renderProducts(products);
-        })
-        .catch(function (error) {
-            console.error('Error fetching products:', error);
-            productsGrid.innerHTML = '<div class="error">Failed to load products.</div>';
-        });
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+        renderSmartGrid(data.products, productGrid);
+    } catch (e) {
+        productGrid.innerHTML = '<div class="error">Failed to load content</div>';
+    }
 }
 
+function renderSmartGrid(products, container) {
+    if (!container) return;
+    container.innerHTML = '';
 
-function renderProducts(products) {
-    products.forEach(function (product) {
-        const card = document.createElement('div');
-        card.className = 'product-card';
+    if (products.length === 0) {
+        container.innerHTML = '<div class="no-results">No products found.</div>';
+        return;
+    }
 
-        
-        let discountBadge = '';
-        if (product.discountPercentage) {
-            discountBadge = '<span class="badge discount">-' + Math.round(product.discountPercentage) + '%</span>';
-        }
-
-        card.innerHTML =
-            '<div class="product-image-container">' +
-            '<span class="wishlist-icon">♥</span>' +
-            '<img src="' + product.thumbnail + '" alt="' + product.title + '" loading="lazy">' +
-            discountBadge +
-            '</div>' +
-            '<div class="product-details">' +
-            '<div class="product-meta">' +
-            '<span class="product-category">' + product.category + '</span>' +
-            '<span class="product-rating">★ ' + product.rating + '</span>' +
-            '</div>' +
-            '<h3>' + product.title + '</h3>' +
-            '<p>' + product.description.substring(0, 60) + '...</p>' +
-            '<div class="price-action">' +
-            '<div class="price-container">' +
-            '<span class="price">$' + product.price + '</span>' +
-            '</div>' +
-            '<button class="btn-add">Add to Cart</button>' +
-            '</div>' +
-            '</div>';
-
-        
-        const addBtn = card.querySelector('.btn-add');
-        addBtn.addEventListener('click', function () {
-            addToCart(product);
-        });
-
-        productsGrid.appendChild(card);
+    products.forEach(product => {
+        const card = createProductCard(product);
+        container.appendChild(card);
     });
-
-    
-    const loading = productsGrid.querySelector('.loading');
-    if (loading) {
-        loading.remove();
-    }
 }
 
+// --- Shared: Card Creator (Matches new CSS) ---
+function createProductCard(product) {
+    const div = document.createElement('div');
+    div.className = 'product-card';
 
-function addToCart(product) {
+    div.innerHTML = `
+        <div class="product-image">
+            <img src="${product.thumbnail}" alt="${product.title}" loading="lazy">
+        </div>
+        <div class="product-info">
+            <h3>${product.title}</h3>
+            <p>${product.description.substring(0, 50)}...</p>
+        </div>
+        <div class="price-row">
+            <span class="price">$${product.price}</span>
+            <button class="add-btn" title="Add to Cart" onclick="addToCart(${product.id}, '${product.title.replace(/'/g, "\\'")}', ${product.price}, '${product.thumbnail}')">
+                +
+            </button>
+        </div>
+    `;
+    return div;
+}
+
+// --- Cart Logic ---
+function addToCart(id, title, price, thumbnail) {
     let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
-    
-    const existingProductIndex = cart.findIndex(item => item.id === product.id);
-
-    if (existingProductIndex > -1) {
-        
-        cart[existingProductIndex].quantity += 1;
+    const existingItem = cart.find(item => item.id === id);
+    if (existingItem) {
+        existingItem.quantity++;
     } else {
-        
-        cart.push({
-            id: product.id,
-            title: product.title,
-            price: product.price,
-            thumbnail: product.thumbnail,
-            quantity: 1
-        });
+        cart.push({ id, title, price, thumbnail, quantity: 1 });
     }
 
     localStorage.setItem('cart', JSON.stringify(cart));
-    alert(product.title + ' added to cart!');
+    updateCartCount();
+
+    // Optional: Visual Feedback
+    alert(`${title} added to cart!`);
 }
 
-function handleFilterClick(category, btnElement) {
-    
-    const buttons = document.querySelectorAll('.filter-btn');
-    buttons.forEach(function (btn) {
-        btn.classList.remove('active');
-    });
-
-    
-    btnElement.classList.add('active');
-
-    
-    currentCategory = category;
-    fetchProducts();
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const count = cart.reduce((acc, item) => acc + item.quantity, 0);
+    if (cartCountElement) {
+        cartCountElement.textContent = count > 0 ? `(${count})` : '';
+    }
 }
 
-
-function formatCategoryName(str) {
-    return str.replace('-', ' ').replace(/\b\w/g, function (c) {
-        return c.toUpperCase();
-    });
-}
-
-// Start
+// Run
 init();

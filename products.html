@@ -5,98 +5,93 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Our Products</title>
+    <title>Collections | Smart Store</title>
 </head>
 
 <body>
-    <header>
-        <nav>
-            <div class="nav-container">
-                <a href="index.html" class="logo">
-                    <img src="images/freepik__plain-blank-store-logo-blue-bold-sansserif-wordmar__98430.png" alt="ShopLogo">
+    <!-- Smart Navbar -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span>⚡</span> SmartStore
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Collections</a></li>
+                <li><a href="index.html#ai-picks">AI Picks</a></li>
+                <li><a href="index.html#trending">Trending</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" class="btn-secondary"
+                    style="border: none; padding: 0; background: none; margin-right: 10px;">Login</a>
+                <a href="cart.html" class="btn-cart">
+                    Cart
+                    <span id="cart-count"></span>
                 </a>
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="products.html" class="active">Products</a></li>
-                </ul>
-                <div class="nav-actions">
-                    <a href="login.html" class="btn-login">Login</a>
-                    <a href="cart.html" class="btn-cart"><img src="shopping_cart.png" alt="cart"> Cart</a>
+            </div>
+        </div>
+    </nav>
+
+    <main style="padding-top: 100px;">
+        <section class="smart-section">
+            <div class="section-header centered"
+                style="text-align: center; justify-content: center; flex-direction: column; align-items: center;">
+                <h1>All Collections</h1>
+                <p>Browsing global inventory.</p>
+
+                <!-- Dynamic Categories -->
+                <div id="category-filters" class="categories-scroll" style="margin-top: 30px; justify-content: center;">
+                    <!-- Injected by JS -->
                 </div>
             </div>
-        </nav>
-    </header>
 
-    <main>
-        <section class="products-header">
-            <div class="header-content">
-                <h1>Our Products</h1>
-                <p>Curated essentials for your daily life.</p>
-            </div>
-            <div id="category-filters" class="category-filters">
-                <!-- Filter buttons will be injected here -->
-                <button class="filter-btn active" data-category="all">All Items</button>
-            </div>
-        </section>
-
-        <section class="products-container">
-            <div id="product-grid" class="product-grid">
-                <div class="loading">Loading products...</div>
-            </div>
-
-            <div class="load-more-container">
-                <button id="load-more" class="btn-load-more">Load More Products</button>
+            <!-- Smart Grid -->
+            <div id="product-grid" class="smart-grid">
+                <div class="product-card">
+                    <div class="product-image"></div>
+                    <div class="product-info">
+                        <h3>Loading Inventory...</h3>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
+    <!-- Footer -->
     <footer>
-        <div class="footer-container">
-            <div class="footer-col brand-col">
-                <a href="#" class="footer-logo">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
-                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <path d="M16 10a4 4 0 0 1-8 0"></path>
-                    </svg>
-                    <span>ShopLogo</span>
-                </a>
-                <p>Your one-stop destination for quality products and exceptional service. We bring the store to your
-                    door.</p>
-
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>⚡ SmartStore</h2>
+                <p>Redefining the shopping experience with cutting-edge design and intelligent features. Built for the
+                    future.</p>
             </div>
-            <div class="footer-col">
-                <h4>SHOP</h4>
+            <div class="footer-links">
+                <h4>Shop</h4>
                 <ul>
                     <li><a href="#">New Arrivals</a></li>
                     <li><a href="#">Best Sellers</a></li>
-                    <li><a href="#">Discounted</a></li>
-                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">AI Picks</a></li>
                 </ul>
             </div>
-            <div class="footer-col">
-                <h4>SUPPORT</h4>
+            <div class="footer-links">
+                <h4>Support</h4>
                 <ul>
                     <li><a href="#">Help Center</a></li>
-                    <li><a href="#">Order Status</a></li>
-                    <li><a href="#">Shipping & Returns</a></li>
-                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Privacy</a></li>
                 </ul>
             </div>
-            <div class="footer-col newsletter-col">
-                <h4>STAY UPDATED</h4>
-                <p>Subscribe for the latest styles and exclusive offers.</p>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Email address" required>
-                    <button type="submit" aria-label="Subscribe" class="btn-primary">
-                        <span aria-hidden="true" style="font-size: 20px;">&rarr;</span>
-                    </button>
-                </form>
+            <div class="footer-links">
+                <h4>Newsletter</h4>
+                <p style="color: #a0a0b0; margin-bottom: 10px;">Get the latest tech drops.</p>
+                <div class="hero-search-container" style="margin-top: 0;">
+                    <input type="email" class="smart-search-input" placeholder="Email address"
+                        style="padding: 10px 20px;">
+                </div>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 ShopLogo E-Commerce. All rights reserved.</p>
+        <div style="text-align: center; margin-top: 50px; color: #555; font-size: 14px;">
+            &copy; 2024 SmartStore Inc. All rights reserved.
         </div>
     </footer>
 

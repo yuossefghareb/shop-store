@@ -5,201 +5,144 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Shopping Cart</title>
+    <title>Shopping Cart | Smart Store</title>
 </head>
 
 <body>
-    <header>
-        <nav>
-            <div class="nav-container">
-                <a href="index.html" class="logo">
-                    <img src="images/freepik__plain-blank-store-logo-blue-bold-sansserif-wordmar__98430.png" alt="ShopLogo">
+    <!-- Smart Navbar -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span>⚡</span> SmartStore
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Collections</a></li>
+                <li><a href="index.html#ai-picks">AI Picks</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" class="btn-secondary"
+                    style="border: none; padding: 0; background: none; margin-right: 10px;">Login</a>
+                <a href="cart.html" class="btn-cart">
+                    Cart
+                    <span id="cart-count"></span>
                 </a>
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="products.html">Products</a></li>
-
-                </ul>
-                <div class="nav-actions">
-                    <a href="login.html" class="btn-login">Login</a>
-                    <a href="cart.html" class="btn-cart"><img src="shopping_cart.png" alt="cart"> Cart</a>
-                </div>
             </div>
-        </nav>
-    </header>
+        </div>
+    </nav>
 
     <main class="cart-page-main">
         <div class="cart-container">
-            <h1 class="page-title">Shopping Cart</h1>
-            <p class="page-subtitle">Review your selected items before checking out.</p>
+            <h1 class="page-title" style="font-size: 32px; font-weight: 700;">Shopping Cart</h1>
+            <p style="color: var(--text-muted);">Review your selected items before checking out.</p>
 
-            <div class="cart-layout">
-                <div class="cart-items-section">
-                    <div class="cart-table-header">
-                        <div class="col-product">PRODUCT</div>
-                        <div class="col-quantity">QUANTITY</div>
-                        <div class="col-price">PRICE</div>
-                        <div class="col-total">TOTAL</div>
-                    </div>
+            <div class="glass-panel-cart" id="cart-content">
+                <!-- If JS renders cart, this might be empty, but looking at old cart.html it had static items or maybe processed by cart.js?
+                     The old cart.html had HARDCODED items. 
+                     I should probably leave the container empty for JS to fill if cart.js exists, 
+                     OR keep the hardcoded items as demo if cart.js isn't fully functional for rendering.
+                     Let's check if cart.js exists. Yes.
+                     Let's Assume for "Smart Store" we want dynamic cart.
+                     I'll replicate the structure but assume cart.js will handle it.
+                     However, the previous cart.html had hardcoded items. I will keep them as placeholders but styled properly.
+                -->
 
-                    <!-- Cart Item 1 -->
-                    <div class="cart-item">
-                        <div class="item-product">
-                            <div class="item-image">
-                                <img src="images/cat_electronics.png" alt="Headphones">
-                            </div>
-                            <div class="item-details">
-                                <h3>Wireless Noise Cancelling Headphones</h3>
-                                <p>Color: Silver</p>
-                                <button class="btn-remove"><span class="remove-icon">🗑</span> Remove</button>
-                            </div>
-                        </div>
-                        <div class="item-quantity">
-                            <div class="quantity-controls">
-                                <button>-</button>
-                                <span>1</span>
-                                <button>+</button>
-                            </div>
-                        </div>
-                        <div class="item-price">$299.00</div>
-                        <div class="item-total">$299.00</div>
-                    </div>
-
-                    <!-- Cart Item 2 -->
-                    <div class="cart-item">
-                        <div class="item-product">
-                            <div class="item-image">
-                                <img src="images/cat_electronics.png" alt="Keyboard">
-                            </div>
-                            <div class="item-details">
-                                <h3>Ergonomic Mechanical Keyboard</h3>
-                                <p>Switch: Brown</p>
-                                <button class="btn-remove"><span class="remove-icon">🗑</span> Remove</button>
-                            </div>
-                        </div>
-                        <div class="item-quantity">
-                            <div class="quantity-controls">
-                                <button>-</button>
-                                <span>1</span>
-                                <button>+</button>
-                            </div>
-                        </div>
-                        <div class="item-price">$145.00</div>
-                        <div class="item-total">$145.00</div>
-                    </div>
-
-                    <!-- Cart Item 3 -->
-                    <div class="cart-item">
-                        <div class="item-product">
-                            <div class="item-image">
-                                <img src="images/cat_electronics.png" alt="Charger">
-                            </div>
-                            <div class="item-details">
-                                <h3>USB-C Fast Charger</h3>
-                                <p>Power: 65W</p>
-                                <button class="btn-remove"><span class="remove-icon">🗑</span> Remove</button>
-                            </div>
-                        </div>
-                        <div class="item-quantity">
-                            <div class="quantity-controls">
-                                <button>-</button>
-                                <span>1</span>
-                                <button>+</button>
-                            </div>
-                        </div>
-                        <div class="item-price">$25.00</div>
-                        <div class="item-total">$25.00</div>
-                    </div>
-
-                    <a href="products.html" class="continue-shopping"> &larr; Continue Shopping</a>
+                <div class="cart-table-header">
+                    <div class="col-product">PRODUCT</div>
+                    <div class="col-quantity">QUANTITY</div>
+                    <div class="col-price">PRICE</div>
+                    <div class="col-total">TOTAL</div>
                 </div>
 
-                <div class="order-summary-section">
-                    <div class="summary-card">
-                        <h2>Order Summary</h2>
-
-                        <div class="summary-row">
-                            <span>Subtotal</span>
-                            <span class="summary-value">$469.00</span>
-                        </div>
-                        <div class="summary-row">
-                            <span>Shipping Estimate</span>
-                            <span class="summary-value success">Free</span>
-                        </div>
-                        <div class="summary-row">
-                            <span>Tax Estimate</span>
-                            <span class="summary-value">$37.52</span>
-                        </div>
-
-                        <div class="summary-row total-row">
-                            <span>Order Total</span>
-                            <span class="total-value">$506.52</span>
-                        </div>
-
-                        <button class="btn-checkout">Proceed to Checkout</button>
-
-                        <div class="payment-methods">
-                            <p>WE ACCEPT</p>
-                            <div class="icons">
-                                <span class="pay-icon">VISA</span>
-                                <span class="pay-icon">MC</span>
-                                <span class="pay-icon">AMEX</span>
-                                <span class="pay-icon">PP</span>
-                            </div>
+                <!-- Cart Item Demo -->
+                <div class="cart-item">
+                    <div class="item-product">
+                        <div class="item-image" style="background: #222;"></div>
+                        <div class="item-details">
+                            <h3>Wireless Neural Interface</h3>
+                            <p>Color: Obsidian</p>
+                            <button class="btn-remove"><span class="remove-icon">🗑</span> Remove</button>
                         </div>
                     </div>
+                    <div class="item-quantity">
+                        <div class="quantity-controls">
+                            <button>-</button>
+                            <span>1</span>
+                            <button>+</button>
+                        </div>
+                    </div>
+                    <div class="item-price">$299.00</div>
+                    <div class="item-total">$299.00</div>
+                </div>
+
+                <div class="cart-item">
+                    <div class="item-product">
+                        <div class="item-image" style="background: #222;"></div>
+                        <div class="item-details">
+                            <h3>Quantum Processor Box</h3>
+                            <p>Edition: V3</p>
+                            <button class="btn-remove"><span class="remove-icon">🗑</span> Remove</button>
+                        </div>
+                    </div>
+                    <div class="item-quantity">
+                        <div class="quantity-controls">
+                            <button>-</button>
+                            <span>2</span>
+                            <button>+</button>
+                        </div>
+                    </div>
+                    <div class="item-price">$450.00</div>
+                    <div class="item-total">$900.00</div>
+                </div>
+
+            </div>
+
+            <div class="order-summary-section">
+                <div class="summary-card">
+                    <h2>Order Summary</h2>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span class="summary-value">$1199.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping Estimate</span>
+                        <span class="summary-value" style="color: var(--primary);">Free</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>Order Total</span>
+                        <span class="total-value">$1199.00</span>
+                    </div>
+                    <button class="btn-checkout">Proceed to Checkout</button>
                 </div>
             </div>
+
         </div>
     </main>
 
+    <!-- Footer -->
     <footer>
-        <div class="footer-container">
-            <div class="footer-col brand-col">
-                <a href="#" class="footer-logo">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
-                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <path d="M16 10a4 4 0 0 1-8 0"></path>
-                    </svg>
-                    <span>ShopLogo</span>
-                </a>
-                <p>Your one-stop destination for quality products and exceptional service. We bring the store to your
-                    door.</p>
-
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>⚡ SmartStore</h2>
+                <p>Redefining the shopping experience.</p>
             </div>
-            <div class="footer-col">
-                <h4>SHOP</h4>
+            <div class="footer-links">
+                <h4>Shop</h4>
                 <ul>
                     <li><a href="#">New Arrivals</a></li>
                     <li><a href="#">Best Sellers</a></li>
-                    <li><a href="#">Discounted</a></li>
-                    <li><a href="#">Gift Cards</a></li>
                 </ul>
             </div>
-            <div class="footer-col">
-                <h4>SUPPORT</h4>
+            <div class="footer-links">
+                <h4>Support</h4>
                 <ul>
                     <li><a href="#">Help Center</a></li>
-                    <li><a href="#">Order Status</a></li>
-                    <li><a href="#">Shipping & Returns</a></li>
-                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Returns</a></li>
                 </ul>
             </div>
-            <div class="footer-col newsletter-col">
-                <h4>STAY UPDATED</h4>
-                <p>Subscribe for the latest styles and exclusive offers.</p>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Email address" required>
-                    <button type="submit" aria-label="Subscribe" class="btn-primary">
-                        <span aria-hidden="true" style="font-size: 20px;">&rarr;</span>
-                    </button>
-                </form>
-            </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 ShopLogo E-Commerce. All rights reserved.</p>
+        <div style="text-align: center; margin-top: 50px; color: #555; font-size: 14px;">
+            &copy; 2024 SmartStore Inc.
         </div>
     </footer>
 
